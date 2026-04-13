@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Moodify",
+  "version": "1.0",
+  "description": "AI mood to Spotify songs",
+
+  "permissions": ["activeTab"],
+
+  "content_scripts": [
+    {
+      "matches": ["https://open.spotify.com/*"],
+      "js": ["face-api.min.js", "mockData.js", "mlpModel.js", "content.js"],
+      "css": ["style.css"]
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": ["models/*", "mlpModel.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
